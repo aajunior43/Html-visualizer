@@ -110,6 +110,12 @@ header::before {
     border-bottom: 2px solid rgba(124, 255, 203, 0.1);
 }
 
+.toolbar-group {
+    display: flex;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+}
+
 .toolbar-btn {
     /* Touch-friendly sizing */
     min-height: var(--touch-target-min);
@@ -142,6 +148,35 @@ header::before {
     -webkit-tap-highlight-color: transparent;
 }
 
+/* Primary button (Download) */
+.toolbar-btn-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: var(--color-bg-dark);
+    border-color: var(--color-primary);
+    font-weight: 700;
+}
+
+.toolbar-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1.5rem rgba(124, 255, 203, 0.4);
+}
+
+/* Secondary buttons */
+.toolbar-btn-secondary {
+    background: linear-gradient(135deg, var(--color-bg-lighter) 0%, var(--color-bg-light) 100%);
+    color: var(--color-primary);
+}
+
+/* Button icons */
+.btn-icon {
+    flex-shrink: 0;
+}
+
+/* Hide text on mobile for some buttons */
+.btn-text-desktop {
+    display: none;
+}
+
 /* Active state (touch & mouse) */
 .toolbar-btn:active,
 .toolbar-btn.active {
@@ -158,22 +193,19 @@ header::before {
     outline-offset: 2px;
 }
 
-.toolbar-btn span {
-    font-size: var(--font-size-md);
-    line-height: 1;
-}
-
 .responsive-buttons {
     display: flex;
     gap: var(--space-xs);
     background: rgba(0, 0, 0, 0.2);
     padding: var(--space-xs);
     border-radius: var(--border-radius-md);
+    width: 100%;
 }
 
 .responsive-buttons .toolbar-btn {
     flex: 1;
     min-width: 0;
+    padding: var(--space-sm);
 }
 
 /* ============================================
@@ -238,6 +270,84 @@ header::before {
 
 .preview-wrapper::before {
     content: '👁️ Preview';
+}
+
+.preview-wrapper::before {
+    content: '👁️ Preview';
+    position: absolute;
+    top: var(--space-sm);
+    left: var(--space-sm);
+    color: var(--color-primary);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    z-index: 10;
+    background: rgba(15, 52, 96, 0.9);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--border-radius-sm);
+    letter-spacing: 0.05em;
+    pointer-events: none;
+}
+
+/* Empty State */
+.empty-state {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 5;
+    max-width: 90%;
+    padding: var(--space-lg);
+    pointer-events: none;
+}
+
+.empty-state.hidden {
+    display: none;
+}
+
+.empty-state-icon {
+    color: rgba(124, 255, 203, 0.3);
+    margin-bottom: var(--space-md);
+}
+
+.empty-state-title {
+    color: var(--color-primary);
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+}
+
+.empty-state-text {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--space-lg);
+    line-height: 1.5;
+}
+
+.btn-example {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: var(--color-bg-dark);
+    border: none;
+    border-radius: var(--border-radius-sm);
+    padding: var(--space-sm) var(--space-lg);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    transition: all var(--transition-base);
+    pointer-events: auto;
+    font-family: 'Roboto Mono', monospace;
+}
+
+.btn-example:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1.5rem rgba(124, 255, 203, 0.4);
+}
+
+.btn-example:active {
+    transform: scale(0.98);
 }
 
 /* ============================================
@@ -335,13 +445,22 @@ footer {
         padding: var(--space-md) var(--space-lg);
     }
     
+    .toolbar-group {
+        flex: 0 0 auto;
+    }
+    
     .toolbar-btn {
         width: auto;
-        min-width: 7rem;
+        min-width: auto;
+    }
+    
+    .btn-text-desktop {
+        display: inline;
     }
     
     .responsive-buttons {
         flex: 0 1 auto;
+        width: auto;
     }
     
     .container {
@@ -374,7 +493,7 @@ footer {
             height: 18.75rem;
         }
         
-        .toolbar-btn:hover {
+        .toolbar-btn-secondary:hover {
             background: linear-gradient(135deg, var(--color-bg-light) 0%, var(--color-bg-lighter) 100%);
             border-color: var(--color-primary);
             transform: translateY(-2px);

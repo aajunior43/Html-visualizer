@@ -16,18 +16,32 @@ Este projeto permite visualizar código HTML em tempo real enquanto você digita
 - ♿ **Acessível** - WCAG 2.1 AA compliant
 - 🖥️ **Preview Responsivo** - Simule diferentes tamanhos de tela
 - 📝 **Formatação Automática** - Formate seu código com um clique (Ctrl+Shift+F)
-- ⬇️ **Download** - Baixe seu HTML editado
-- ⌨️ **Atalhos de Teclado** - Ctrl+Z/Y para desfazer/refazer
+- ⬇️ **Download Inteligente** - Baixe com timestamp automático
+- 🎯 **Empty State** - Exemplo pronto para começar rapidamente
+- 🔔 **Toast Notifications** - Feedback visual para todas as ações
+- 🗑️ **Limpar com Segurança** - Confirmação antes de apagar código
+- ⌨️ **Atalhos de Teclado** - Ctrl+Z/Y para desfazer/refazer, Ctrl+S para baixar
+- 🎨 **Ícones SVG** - Interface profissional e acessível
+- 💾 **Validação Inteligente** - Previne ações em editor vazio
 
 ## Como Usar
 
 1. Execute o arquivo `start.bat` para iniciar o projeto
-2. Cole ou digite seu código HTML no painel esquerdo
-3. Visualize o resultado em tempo real no painel direito
-4. Use os botões da toolbar para:
-   - **Formatar** - Identar e organizar o código
-   - **Desktop/Tablet/Mobile** - Simular diferentes tamanhos de tela
-   - **Baixar** - Salvar o arquivo HTML
+2. **Primeira vez?** Clique em "Carregar Exemplo" para ver um template
+3. Cole ou digite seu código HTML no painel esquerdo
+4. Visualize o resultado em tempo real no painel direito
+5. Use os botões da toolbar para:
+   - **Formatar Código** - Identar e organizar automaticamente
+   - **Limpar** - Apagar todo o código (com confirmação)
+   - **Desktop/Tablet/Mobile** - Simular diferentes tamanhos de tela (apenas desktop)
+   - **Baixar HTML** - Salvar arquivo com timestamp
+
+### 🎯 Dicas Rápidas
+- Use `Ctrl+Shift+F` para formatar rapidamente
+- Use `Ctrl+S` para baixar (previne save do navegador)
+- Use `Ctrl+Z` e `Ctrl+Y` para desfazer/refazer
+- Todas as ações mostram notificações de feedback
+- O arquivo baixado inclui timestamp: `html-export-2026-02-09-14-30-00.html`
 
 ## 📱 Responsividade
 
@@ -51,14 +65,18 @@ Veja o [RESPONSIVE-CHECKLIST.md](RESPONSIVE-CHECKLIST.md) para detalhes completo
 ```
 Html-visualizer/
 ├── css/
-│   └── style.css          # Estilos Mobile-First
+│   ├── style.css          # Estilos Mobile-First
+│   └── toast.css          # Sistema de notificações
 ├── js/
-│   └── script.js          # Lógica da aplicação
+│   ├── script.js          # Lógica da aplicação
+│   └── toast.js           # Toast manager
 ├── index.html             # Estrutura HTML semântica
 ├── start.bat              # Inicializador do projeto
 ├── README.md              # Este arquivo
 ├── RULES.md               # Regras do projeto
-└── RESPONSIVE-CHECKLIST.md # Checklist de responsividade
+├── RESPONSIVE-CHECKLIST.md # Checklist de responsividade
+├── REFACTORING-SUMMARY.md  # Resumo da refatoração
+└── UX-UI-AUDIT.md         # Auditoria completa de UX/UI
 ```
 
 ## Tecnologias
@@ -87,6 +105,21 @@ Html-visualizer/
 - 📦 Recursos externos com preconnect
 - 🎯 Animações otimizadas
 - 💾 Código minificado e eficiente
+- 🔔 Toast system leve e performático
+- ✅ Validações antes de ações pesadas
+
+## UX/UI
+
+- 🎨 Design System com tokens CSS
+- 🔔 Feedback visual para todas as ações
+- 🎯 Empty state com exemplo pronto
+- ⚠️ Confirmações para ações destrutivas
+- 📝 Microcopy claro e descritivo
+- 🎨 Ícones SVG profissionais
+- 🎯 Hierarquia visual clara (botões primário/secundário)
+- ⌨️ Atalhos de teclado para power users
+
+Veja a [Auditoria UX/UI completa](UX-UI-AUDIT.md) para detalhes.
 
 ## Desenvolvedor
 
