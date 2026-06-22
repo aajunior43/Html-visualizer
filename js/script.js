@@ -45,10 +45,53 @@ const exampleHTML = `<!DOCTYPE html>
 </body>
 </html>`;
 
+// Theme Toggle Logic
+const themeToggleBtn = document.getElementById('themeToggleBtn');
+const themeIconMoon = document.querySelector('.theme-icon-moon');
+const themeIconSun = document.querySelector('.theme-icon-sun');
+const themeText = document.querySelector('.theme-text');
+
+function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+
+    if (theme === 'light') {
+        themeIconMoon.style.display = 'none';
+        themeIconSun.style.display = 'block';
+        if (themeText) themeText.textContent = 'Modo Escuro';
+        if (window.editor) editor.setOption('theme', 'default');
+    } else {
+        themeIconMoon.style.display = 'block';
+        themeIconSun.style.display = 'none';
+        if (themeText) themeText.textContent = 'Modo Claro';
+        if (window.editor) editor.setOption('theme', 'dracula');
+    }
+}
+
+// Load saved theme or use system preference
+const savedTheme = localStorage.getItem('theme');
+const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+
+if (savedTheme) {
+    setTheme(savedTheme);
+} else if (prefersLight) {
+    setTheme('light');
+} else {
+    setTheme('dark');
+}
+
+themeToggleBtn.addEventListener('click', () => {
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
+    toast.info(`Tema alterado`, `Modo ${newTheme === 'dark' ? 'escuro' : 'claro'} ativado`);
+});
+
 // Inicializar CodeMirror com Syntax Highlighting
-const editor = CodeMirror.fromTextArea(document.getElementById('htmlInput'), {
+const currentThemeOption = document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dracula';
+window.editor = CodeMirror.fromTextArea(document.getElementById('htmlInput'), {
     mode: 'htmlmixed',
-    theme: 'dracula',
+    theme: currentThemeOption,
     lineNumbers: true,
     lineWrapping: true,
     autoCloseTags: true,
@@ -61,6 +104,7 @@ const editor = CodeMirror.fromTextArea(document.getElementById('htmlInput'), {
     viewportMargin: window.innerWidth < 768 ? 10 : Infinity,
     scrollbarStyle: 'native'
 });
+const editor = window.editor;
 
 // Empty state management
 const emptyState = document.getElementById('emptyState');
